@@ -1,7 +1,4 @@
-
-
 // src/components/contact.jsx
-
 import React from "react";
 import { motion } from "framer-motion";
 import { Linkedin, Mail, Instagram, MessageCircle } from "lucide-react";
@@ -16,10 +13,7 @@ const leads = [
 
 export default function Contact() {
   return (
-    <section
-      id="contact"
-      className="w-full bg-abyss py-24 px-4 relative overflow-hidden"
-    >
+    <section id="contact" className="w-full bg-abyss py-24 px-4 relative overflow-hidden">
 
       {/* Background decor */}
       <div
@@ -74,16 +68,14 @@ export default function Contact() {
 
                 <div className="absolute inset-0 bg-linear-to-br from-sea/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
 
-                {/* E-Cell Logo */}
+                {/* Letter Avatar */}
                 <div className="relative mb-6">
                   <div className="absolute -inset-1 bg-linear-to-r from-sea via-gold to-sea rounded-full opacity-0 group-hover:opacity-100 blur transition-opacity duration-500 animate-spin-slow"></div>
 
-                  <div className="w-32 h-32 rounded-full overflow-hidden border-2 border-gold/30 relative z-10 bg-deep flex items-center justify-center">
-                    <img
-                      src="/logo.webp"
-                      alt="E-Cell MANIT Logo"
-                      className="w-full h-full object-contain p-3"
-                    />
+                  <div className="w-32 h-32 rounded-full overflow-hidden border-2 border-gold/30 relative z-10 bg-deep">
+                    <span className="w-full h-full flex items-center justify-center font-heading font-black text-6xl text-gold bg-linear-to-br from-deep to-tide/60">
+                      {lead.name}
+                    </span>
                   </div>
                 </div>
 
@@ -99,29 +91,10 @@ export default function Contact() {
 
                 {/* Social Links */}
                 <div className="flex justify-center gap-4 relative z-20">
-                  <SocialLink
-                    href={lead.linkedin}
-                    icon={Linkedin}
-                    color="hover:text-sea hover:border-sea"
-                  />
-
-                  <SocialLink
-                    href={lead.instagram}
-                    icon={Instagram}
-                    color="hover:text-camp hover:border-camp"
-                  />
-
-                  <SocialLink
-                    href={lead.mail}
-                    icon={Mail}
-                    color="hover:text-gold hover:border-gold"
-                  />
-
-                  <SocialLink
-                    href={lead.whatsapp}
-                    icon={MessageCircle}
-                    color="hover:text-foam hover:border-foam"
-                  />
+                  <SocialLink href={lead.linkedin} icon={Linkedin} color="hover:text-sea hover:border-sea" />
+                  <SocialLink href={lead.instagram} icon={Instagram} color="hover:text-camp hover:border-camp" />
+                  <SocialLink href={lead.mail} icon={Mail} color="hover:text-gold hover:border-gold" />
+                  <SocialLink href={lead.whatsapp} icon={MessageCircle} color="hover:text-foam hover:border-foam" />
                 </div>
 
               </div>
