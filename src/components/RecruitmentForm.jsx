@@ -230,10 +230,15 @@ export default function RecruitmentForm({ onBack }) {
               <p className="text-parchment/80 max-w-md leading-relaxed">
                 Welcome to camp, <span className="text-gold font-bold">{submittedName}</span>! Your application has been received. We&apos;ll reach out with the next steps.
               </p>
-              <div className="flex gap-3 mt-8">
-                <button type="button" onClick={onBack} className="px-6 py-3 rounded-full text-xs font-bold uppercase tracking-wider bg-linear-to-r from-gold to-camp text-abyss hover:brightness-110 transition">Back to Home</button>
-                <button type="button" onClick={resetForm} className="px-6 py-3 rounded-full text-xs font-bold uppercase tracking-wider bg-white/5 hover:bg-white/10 text-parchment/80 border border-gold/30 transition-colors">Register Another</button>
-              </div>
+              <div className="flex justify-center mt-8 w-full">
+  <button
+    type="button"
+    onClick={onBack}
+    className="px-8 py-3 rounded-full text-xs font-bold uppercase tracking-wider bg-linear-to-r from-gold to-camp text-abyss hover:brightness-110 transition"
+  >
+    Back to Home
+  </button>
+</div>
             </motion.div>
           )}
         </div>
