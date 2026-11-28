@@ -22,8 +22,8 @@ const range = (m1, d1, m2, d2) => ({
 
 const steps = [
   {
-    date: 'Nov 30 – Dec 20',
-    ...range(11, 30, 12, 20),
+    date: 'Nov 29 – Dec 20',
+    ...range(11, 29, 12, 20),
     title: 'Registration',
     desc: 'Registration link is live. Submit your applications.',
     closes: 'Closes',
@@ -70,8 +70,7 @@ const daysUntil = (date, now) => Math.max(1, Math.ceil((date - now) / DAY));
 function metaFor(step, status, now) {
   if (status === 'done') return 'Completed';
   if (status === 'live') return 'Live now';
-  const n = daysUntil(step.start, now);
-  return n === 1 ? 'Starts tomorrow' : `Starts in ${n} days`;
+  return null; // upcoming stages show no pill
 }
 
 /**
@@ -89,7 +88,12 @@ function progressPx(centers, now) {
     const a = steps[i].start.getTime();
     const b = steps[i + 1].start.getTime();
     if (t >= a && t < b) {
-      return centers[i] - centers[0] + ((t - a) / (b - a)) * (centers[i + 1] - centers[i]);
+      const base = centers[i] - centers[0];
+      const gap = centers[i + 1] - centers[i];
+      const byDate = ((t - a) / (b - a)) * gap;
+      // while a stage is live, the glow always leaves its node by a visible stretch
+      const min = t < steps[i].until.getTime() ? Math.min(gap * 0.2, 60) : 0;
+      return base + Math.max(byDate, min);
     }
   }
   return centers[last] - centers[0]; // inside the final stage
@@ -242,13 +246,15 @@ function Stage({ step, index, status, now, nodeRef, reduce }) {
                 {step.date}
               </p>
 
-              <span
-                className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-xs font-bold ${pillClass[status]}`}
-              >
-                {live && <span className="w-1.5 h-1.5 rounded-full bg-sea animate-pulse" />}
-                {done && <Check className="w-3 h-3" strokeWidth={3} />}
-                {metaFor(step, status, now)}
-              </span>
+              {metaFor(step, status, now) && (
+                <span
+                  className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-xs font-bold ${pillClass[status]}`}
+                >
+                  {live && <span className="w-1.5 h-1.5 rounded-full bg-sea animate-pulse" />}
+                  {done && <Check className="w-3 h-3" strokeWidth={3} />}
+                  {metaFor(step, status, now)}
+                </span>
+              )}
             </div>
 
             <h3 className="relative font-heading text-xl md:text-2xl font-bold text-white mb-2">
