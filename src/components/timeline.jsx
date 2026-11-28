@@ -1,3 +1,4 @@
+
 // src/components/timeline.jsx
 // STAIRWAY TO OLYMPUS: vertical timeline driven by real dates.
 //  - Bronze "tablet" cards (same family as the registration tablet + Greek key dividers)
@@ -64,8 +65,6 @@ function getNow() {
 
 const statusOf = (step, now) =>
   now < step.start ? 'upcoming' : now >= step.until ? 'done' : 'live';
-
-const daysUntil = (date, now) => Math.max(1, Math.ceil((date - now) / DAY));
 
 function metaFor(step, status, now) {
   if (status === 'done') return 'Completed';
@@ -186,7 +185,6 @@ function Stage({ step, index, status, now, nodeRef, reduce }) {
   const onLeft = index % 2 === 0;
   const live = status === 'live';
   const done = status === 'done';
-  const left = daysUntil(step.until, now); // days remaining incl. today (live only)
 
   return (
     <motion.li
@@ -262,12 +260,6 @@ function Stage({ step, index, status, now, nodeRef, reduce }) {
             </h3>
 
             <p className="relative text-sm text-parchment/70 leading-relaxed">{step.desc}</p>
-
-            {live && (
-              <p className="relative mt-4 text-xs font-bold text-gold">
-                {left === 1 ? 'Last day: closes tonight' : `${left} days left`}
-              </p>
-            )}
 
             {/* Live tablets get a light that sweeps along the bottom edge */}
             {live && !reduce && (
