@@ -5,10 +5,42 @@ import { Linkedin, Mail, Instagram, MessageCircle } from "lucide-react";
 import { stagger, ripple, rise, viewportOnce } from "../animations/variants";
 
 const leads = [
-  { name: "A", role: "Lead", linkedin: "", mail: "", instagram: "", whatsapp: "" },
-  { name: "B", role: "Lead", linkedin: "", mail: "", instagram: "", whatsapp: "" },
-  { name: "C", role: "Lead", linkedin: "", mail: "", instagram: "", whatsapp: "" },
-  { name: "D", role: "Lead", linkedin: "", mail: "", instagram: "", whatsapp: "" },
+  {
+    name: "Prakriti Bhawsar",
+    role: "Event Manager",
+    image: "/prakriti.jpeg",
+    linkedin: "YOUR_LINKEDIN_URL",
+    mail: "Prakartibhawsar@gmail.com",
+    instagram: "https://www.instagram.com/prakartibhawsar?utm_source=qr&gwpx=MWU2ZzgyMnM4eWZ3dw==",
+    whatsapp: "919521499077"
+  },
+  {
+    name: "Priyanshi Yadav",
+    role: "Event Manager",
+    image: "/priyanshi.jpeg",
+    linkedin: "https://www.linkedin.com/in/priyanshi-yadav-30a26a375?utm_source=share_via&utm_content=profile&utm_medium=member_android",
+    mail: "ypriyanshi216@gmail.com",
+    instagram: "https://www.instagram.com/priyanshiyadav4657?dmpr=djBrcG82Nzhlc2sw",
+    whatsapp: "918349207114"
+  },
+  {
+    name: "Samarth Pratap Singh",
+    role: "Event Manager",
+    image: "/samarth.jpeg",
+    linkedin: "https://www.linkedin.com/in/samarth-pratap-singh-a5620b410?utm_source=share_via&utm_content=profile&utm_medium=member_android",
+    mail: "samarth252627@gmail.com",
+    instagram: "https://www.instagram.com/samarthh_p.s?utm_source=qr&hvrq=MWx3cXF0NDUxcnB4OQ==",
+    whatsapp: "918349977727"
+  },
+  {
+    name: "Smiledeep Kaur",
+    role: "Web Developer",
+    image: "/smile.jpeg",
+    linkedin: "https://www.linkedin.com/in/smiledeep-kaur-6467303ab?utm_source=share_via&utm_content=profile&utm_medium=member_android",
+    mail: "smiledeepk5@gmail.com",
+    instagram: "https://www.instagram.com/smiledeep_.56?avpt=MW5hc3VlZWN3YWZydg==",
+    whatsapp: "919872710634"
+  }
 ];
 
 export default function Contact() {
