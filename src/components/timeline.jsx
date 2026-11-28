@@ -10,95 +10,82 @@ import { rise, viewportOnce } from '../animations/variants';
 
 const steps = [
   {
-    numeral: 'I',
     date: 'NOV 30 - DEC 20',
-    title: 'Registration',
-    desc: 'Your journey begins here. Submit your application and take the first step towards the E-Cell core team.',
+    title: 'Registration Period',
+    desc: 'Registration link is live. Submit your applications.',
+    active: true,
+    icon: '◉',
   },
   {
-    numeral: 'II',
     date: 'DEC 22 - 23',
-    title: 'Task Round 1',
-    desc: 'Put your skills to the test in the first round of tasks and showcase your creativity.',
+    title: 'Task of Round 1',
+    desc: 'First round of technical or creative assessments.',
+    icon: '◷',
   },
   {
-    numeral: 'III',
     date: 'DEC 26 - 27',
-    title: 'Task Round 2',
-    desc: 'Take on the next challenge and demonstrate your ability to turn ideas into action.',
+    title: 'Task of Round 2',
+    desc: 'Second phase of assessment for shortlisted candidates.',
+    icon: '◷',
   },
   {
-    numeral: 'IV',
     date: 'DEC 30 - 31',
     title: 'Interviews',
-    desc: 'The final step. Meet the panel and share your vision, ideas and enthusiasm.',
+    desc: 'One-on-one personal interviews with the panel.',
+    icon: '✧',
   },
 ];
 
-function Stage({ step, index }) {
-  const onLeft = index % 2 === 0;
-
+function TimelineCard({ step, index, side }) {
   return (
-    <li className="relative grid grid-cols-[44px_minmax(0,1fr)] md:grid-cols-[1fr_64px_1fr] gap-5 md:gap-0">
+    <motion.div
+      initial={{ opacity: 0, y: 35 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={viewportOnce}
+      transition={{ duration: 0.65, delay: 0.08 }}
+      className={`relative w-full rounded-2xl border p-6 md:p-8 transition-all duration-300 ${
+        step.active
+          ? 'bg-[#06101f] border-cyan-500/60 shadow-[0_12px_35px_rgba(0,190,220,0.10)]'
+          : 'bg-[#11101d] border-white/10 hover:border-cyan-500/30'
+      }`}
+    >
+      <div className="flex justify-between items-center mb-3">
+        <p
+          className={`font-bold tracking-[0.16em] text-sm ${
+            step.active ? 'text-cyan-400' : 'text-gray-500'
+          }`}
+        >
+          {step.date}
+        </p>
 
-      {/* Number on the vertical spine */}
-      <div className="absolute left-[21px] md:left-1/2 top-5 -translate-x-1/2 z-20">
-        <span className="relative w-11 h-11 rounded-full flex items-center justify-center bg-abyss border-2 border-gold text-gold font-heading font-bold text-base shadow-[0_0_20px_rgba(255,183,3,0.25)]">
-          {step.numeral}
+        <span
+          className={`text-xl ${
+            step.active ? 'text-cyan-400' : 'text-gray-600'
+          }`}
+        >
+          {step.icon}
         </span>
       </div>
 
-      {/* Left side */}
-      <div className={`hidden md:flex items-center ${onLeft ? 'justify-end pr-10' : ''}`}>
-        {onLeft && (
-          <StageCard step={step} align="right" />
-        )}
-      </div>
-
-      {/* Central spine space */}
-      <div className="hidden md:block" />
-
-      {/* Right side / mobile card */}
-      <div className={`min-w-0 ${onLeft ? 'md:col-start-3 md:pl-10' : 'md:col-start-1 md:row-start-1 md:pr-10 md:flex md:justify-end'}`}>
-        <div className="md:hidden">
-          <StageCard step={step} align="left" />
-        </div>
-
-        {!onLeft && (
-          <div className="hidden md:block">
-            <StageCard step={step} align="left" />
-          </div>
-        )}
-      </div>
-
-    </li>
-  );
-}
-
-function StageCard({ step, align }) {
-  return (
-    <motion.div
-      initial={{ opacity: 0, y: 30 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={viewportOnce}
-      transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-      className={`relative w-full max-w-md rounded-2xl border border-white/10 bg-deep/70 backdrop-blur-md p-6 shadow-xl hover:border-gold/50 transition-colors duration-300 ${
-        align === 'right' ? 'md:text-right' : 'text-left'
-      }`}
-    >
-      <p className="text-gold font-bold tracking-[0.18em] text-xs uppercase mb-3">
-        {step.date}
-      </p>
-
-      <h3 className="font-heading text-xl md:text-2xl font-bold text-white mb-3">
+      <h3
+        className={`font-heading text-xl md:text-2xl font-bold mb-4 ${
+          step.active ? 'text-white' : 'text-gray-300'
+        }`}
+      >
         {step.title}
       </h3>
 
-      <p className="text-sm md:text-base text-parchment/70 leading-relaxed">
+      <p
+        className={`text-sm md:text-base leading-relaxed ${
+          step.active ? 'text-gray-400' : 'text-gray-500'
+        }`}
+      >
         {step.desc}
       </p>
 
-      <div className={`absolute bottom-0 ${align === 'right' ? 'md:left-6' : 'left-6'} right-6 h-0.5 bg-linear-to-r from-sea to-gold rounded-full`} />
+      {step.active && (
+        <div className="absolute bottom-0 left-0 right-0 h-1 rounded-b-2xl bg-gradient-to-r from-cyan-400 to-blue-500" />
+      )}
     </motion.div>
   );
 }
@@ -117,14 +104,15 @@ export default function RecruitmentTimeline() {
   return (
     <section
       id="roadmap"
-      className="relative py-24 md:py-28 bg-abyss overflow-hidden"
+      className="relative py-24 md:py-28 bg-[#050510] overflow-hidden"
     >
-      {/* Background decoration */}
-      <div className="absolute top-0 left-0 w-full h-px bg-linear-to-r from-transparent via-gold/60 to-transparent" />
+      <div className="absolute top-0 left-0 w-full h-px bg-white/10" />
 
-      <div className="absolute bottom-0 right-0 w-1/2 h-1/2 bg-sea/10 rounded-full blur-[120px] pointer-events-none" />
+      {/* Background glow */}
+      <div className="absolute top-1/3 left-1/4 w-72 h-72 bg-cyan-500/5 rounded-full blur-[120px] pointer-events-none" />
+      <div className="absolute bottom-0 right-1/4 w-72 h-72 bg-purple-500/5 rounded-full blur-[120px] pointer-events-none" />
 
-      <div className="max-w-5xl mx-auto px-5 md:px-8 relative z-10">
+      <div className="max-w-7xl mx-auto px-5 md:px-10 relative z-10">
 
         {/* Heading */}
         <motion.div
@@ -132,55 +120,97 @@ export default function RecruitmentTimeline() {
           initial="hidden"
           whileInView="show"
           viewport={viewportOnce}
-          className="text-center mb-20 md:mb-24"
+          className="text-center mb-20"
         >
-          <span className="text-gold font-bold tracking-[0.25em] uppercase text-xs md:text-sm block mb-3">
-            Your Journey Begins Here
-          </span>
-
-          <h2 className="text-4xl md:text-6xl font-extrabold text-white font-heading tracking-wide">
+          <h2 className="font-heading text-4xl md:text-6xl font-extrabold tracking-wide text-white">
             THE{' '}
-            <span className="text-transparent bg-clip-text bg-linear-to-r from-sea via-foam to-gold">
-              HERO&apos;S
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-blue-400 to-purple-400">
+              HERO'S
             </span>{' '}
             PATH
           </h2>
 
-          <p className="text-parchment/60 mt-5 max-w-lg mx-auto text-sm md:text-base leading-relaxed">
-            Four stages. Four challenges. One journey towards becoming part of the E-Cell core team.
+          <p className="text-gray-400 mt-5 text-sm md:text-lg max-w-2xl mx-auto leading-relaxed">
+            Your path to ascending Olympus and becoming part of the E-Cell Core Team.
           </p>
         </motion.div>
 
-        {/* Vertical timeline */}
-        <div ref={listRef} className="relative">
+        {/* Timeline */}
+        <div ref={listRef} className="relative max-w-6xl mx-auto">
 
-          {/* Spine background */}
+          {/* Vertical spine */}
           <div
+            className="absolute left-[21px] md:left-1/2 top-0 bottom-0 w-[4px] -translate-x-1/2 rounded-full bg-white/10 overflow-hidden"
             aria-hidden="true"
-            className="absolute left-[21px] md:left-1/2 top-5 bottom-5 w-[3px] -translate-x-1/2 rounded-full bg-white/10 overflow-hidden"
           >
-            {/* Animated spine */}
             <motion.div
               style={{
                 scaleY: reduce ? 1 : fill,
                 transformOrigin: 'top',
               }}
-              className="absolute inset-0 bg-linear-to-b from-sea via-tide to-gold"
+              className="absolute inset-0 bg-gradient-to-b from-cyan-400 via-purple-500 to-blue-500"
             />
           </div>
 
-          <ol className="relative space-y-12 md:space-y-16">
-            {steps.map((step, index) => (
-              <Stage
-                key={step.numeral}
-                step={step}
-                index={index}
-              />
-            ))}
-          </ol>
-        </div>
+          <div className="space-y-16 md:space-y-20">
+            {steps.map((step, index) => {
+              const left = index % 2 === 0;
 
+              return (
+                <div
+                  key={step.title}
+                  className="relative grid grid-cols-[44px_minmax(0,1fr)] md:grid-cols-[1fr_64px_1fr] gap-5 md:gap-0 items-center"
+                >
+                  {/* Glowing node */}
+                  <div className="absolute left-[21px] md:left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-20">
+                    <div
+                      className={`w-14 h-14 rounded-full flex items-center justify-center border-[5px] bg-[#050510] ${
+                        step.active
+                          ? 'border-cyan-400 shadow-[0_0_25px_rgba(0,220,255,0.45)]'
+                          : 'border-gray-700'
+                      }`}
+                    >
+                      <div
+                        className={`w-4 h-4 rounded-full ${
+                          step.active ? 'bg-cyan-400' : 'bg-gray-600'
+                        }`}
+                      />
+                    </div>
+                  </div>
+
+                  {/* Left card */}
+                  <div className={`hidden md:flex ${left ? 'justify-end pr-12' : ''}`}>
+                    {left && (
+                      <TimelineCard
+                        step={step}
+                        index={index}
+                        side="left"
+                      />
+                    )}
+                  </div>
+
+                  {/* Center column */}
+                  <div className="hidden md:block" />
+
+                  {/* Right card / mobile card */}
+                  <div className={`min-w-0 ${left ? 'md:col-start-3 md:pl-12' : 'md:col-start-1 md:row-start-1 md:pr-12'}`}>
+                    <div className="md:hidden">
+                      <TimelineCard step={step} index={index} side="left" />
+                    </div>
+
+                    {!left && (
+                      <div className="hidden md:block">
+                        <TimelineCard step={step} index={index} side="right" />
+                      </div>
+                    )}
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
       </div>
     </section>
   );
 }
+
