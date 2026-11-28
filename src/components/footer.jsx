@@ -48,7 +48,11 @@ export default function Footer() {
           <div className="text-center lg:col-span-2 lg:pl-10">
 
             <div className="flex flex-col items-center mb-8">
-              <img src="/logo.webp" alt="E-Cell Logo" className="w-20 h-20 mb-2" />
+              <img
+  src="/eventgallery/logo.webp"
+  alt="E-Cell Logo"
+  className="w-20 h-20 mb-2 object-contain"
+/>
               <h2 className="text-3xl font-bold text-white font-heading tracking-wide">
                 E-CELL NIT BHOPAL
               </h2>
