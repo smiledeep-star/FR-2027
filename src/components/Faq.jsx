@@ -13,7 +13,7 @@ const faqs = [
   },
   {
     q: 'How do I register?',
-    a: 'Hit Register Now, fill in your details, verify your email with the one-time code we send you, and submit. A Demigod ID pass appears on screen as your confirmation.',
+    a: 'Click on Register Now, fill in the required details, and submit the form to complete your registration.',
   },
   {
     q: 'What does the selection process look like?',
