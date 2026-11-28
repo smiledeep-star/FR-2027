@@ -9,24 +9,25 @@ const COPIES = 4;
 
 // UPPER LANE: Photos 1–7
 const lane1 = [
-  "/eventgallery/1.JPG",
-  "/eventgallery/2.JPG",
-  "/eventgallery/3.jpeg",
+  "/eventgallery/1.jpeg",
+  "/eventgallery/2.jpg",
+  "/eventgallery/3.jpg",
   "/eventgallery/4.jpg",
-  "/eventgallery/5.jpg",
+  "/eventgallery/5.jpeg",
   "/eventgallery/6.jpg",
   "/eventgallery/7.jpg",
 ];
 
 // LOWER LANE: Photos 8–14
 const lane2 = [
-  "/eventgallery/8.jpg",
+    "/eventgallery/8.jpg",
   "/eventgallery/9.jpg",
-  "/eventgallery/10.jpg",
+  "/eventgallery/10.JPG",
   "/eventgallery/11.jpg",
   "/eventgallery/12.jpg",
   "/eventgallery/13.jpg",
   "/eventgallery/14.jpeg",
+
 ];
 
 function Tile({ src, n }) {
