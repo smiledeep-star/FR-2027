@@ -1,5 +1,4 @@
-// src/App.jsx
-// Reconstructed: single-page app that swaps 'home' and 'register' via state (same pattern the Header/Hero expect)
+
 import React, { useState, useEffect } from 'react';
 import Header from './components/header';
 import Hero from './components/hero';
@@ -10,27 +9,31 @@ import Faq from './components/Faq';
 import Contact from './components/contact';
 import Footer from './components/footer';
 import Registration from './components/Registration';
-import MistPreloader from './components/MistPreloader';
+import TridentCursor from './components/TridentCursor';
+import CampBeads from './components/CampBeads';
 import GreekKey from './components/GreekKey';
 
 export default function App() {
   const [currentPage, setCurrentPage] = useState('home');
-  const [ready, setReady] = useState(false); // becomes true when the mist lifts
 
-  // Start each page at the top
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [currentPage]);
 
   return (
     <div className="min-h-screen bg-abyss text-parchment font-body">
-      <MistPreloader onLift={() => setReady(true)} />
 
-      <Header onNavigate={setCurrentPage} currentPage={currentPage} />
+      <TridentCursor />
+      <CampBeads />
+
+      <Header
+        onNavigate={setCurrentPage}
+        currentPage={currentPage}
+      />
 
       {currentPage === 'home' ? (
         <main>
-          <Hero onNavigate={setCurrentPage} ready={ready} />
+          <Hero onNavigate={setCurrentPage} />
           <GreekKey className="bg-abyss py-2" />
           <About />
           <RecruitmentTimeline />
@@ -47,6 +50,7 @@ export default function App() {
 
       <GreekKey className="bg-abyss py-2" />
       <Footer />
+
     </div>
   );
 }
