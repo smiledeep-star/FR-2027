@@ -1,118 +1,151 @@
 
-import React, { useRef } from 'react';
-import {
-  motion,
-  useScroll,
-  useTransform,
-  useReducedMotion,
-} from 'framer-motion';
+import React, { useRef, useState, useEffect } from 'react';
+import { motion } from 'framer-motion';
 import { rise, viewportOnce } from '../animations/variants';
 
 const steps = [
   {
+    numeral: 'I',
     date: 'NOV 30 - DEC 20',
-    title: 'Registration Period',
+    title: 'Registration',
     desc: 'Registration link is live. Submit your applications.',
-    active: true,
-    icon: '◉',
+    live: true,
   },
   {
+    numeral: 'II',
     date: 'DEC 22 - 23',
     title: 'Task of Round 1',
     desc: 'First round of technical or creative assessments.',
-    icon: '◷',
   },
   {
+    numeral: 'III',
     date: 'DEC 26 - 27',
     title: 'Task of Round 2',
     desc: 'Second phase of assessment for shortlisted candidates.',
-    icon: '◷',
   },
   {
+    numeral: 'IV',
     date: 'DEC 30 - 31',
     title: 'Interviews',
     desc: 'One-on-one personal interviews with the panel.',
-    icon: '✧',
   },
 ];
 
-function TimelineCard({ step, index, side }) {
+function Stage({ step, index, nodeRef }) {
+  const onLeft = index % 2 === 0;
+
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 35 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={viewportOnce}
-      transition={{ duration: 0.65, delay: 0.08 }}
-      className={`relative w-full rounded-2xl border p-6 md:p-8 transition-all duration-300 ${
-        step.active
-          ? 'bg-[#06101f] border-cyan-500/60 shadow-[0_12px_35px_rgba(0,190,220,0.10)]'
-          : 'bg-[#11101d] border-white/10 hover:border-cyan-500/30'
-      }`}
-    >
-      <div className="flex justify-between items-center mb-3">
-        <p
-          className={`font-bold tracking-[0.16em] text-sm ${
-            step.active ? 'text-cyan-400' : 'text-gray-500'
-          }`}
-        >
-          {step.date}
-        </p>
+    <li className="relative pl-16 md:pl-0 md:grid md:grid-cols-2 md:gap-16">
+
+      {/* Medallion on the spine */}
+      <span
+        ref={nodeRef}
+        className="absolute left-5 md:left-1/2 top-6 -translate-x-1/2 z-10"
+      >
+        {step.live && (
+          <span className="absolute inset-0 rounded-full bg-aqua/40 animate-ping"></span>
+        )}
 
         <span
-          className={`text-xl ${
-            step.active ? 'text-cyan-400' : 'text-gray-600'
+          className={`relative w-11 h-11 rounded-full flex items-center justify-center font-heading font-bold text-sm bg-abyss border-2 ${
+            step.live
+              ? 'border-gold text-gold shadow-[0_0_24px_rgba(217,164,65,0.55)]'
+              : 'border-storm text-foam'
           }`}
         >
-          {step.icon}
+          {step.numeral}
         </span>
-      </div>
+      </span>
 
-      <h3
-        className={`font-heading text-xl md:text-2xl font-bold mb-4 ${
-          step.active ? 'text-white' : 'text-gray-300'
-        }`}
+      {/* Card */}
+      <motion.div
+        initial={{ opacity: 0, x: onLeft ? -40 : 40 }}
+        whileInView={{ opacity: 1, x: 0 }}
+        viewport={viewportOnce}
+        transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+        className={`relative ${onLeft ? 'md:col-start-1' : 'md:col-start-2'}`}
       >
-        {step.title}
-      </h3>
+        {/* Horizontal branch */}
+        <span
+          aria-hidden="true"
+          className={`hidden md:block absolute top-[2.15rem] h-px w-8 bg-storm ${
+            onLeft ? '-right-8' : '-left-8'
+          }`}
+        />
 
-      <p
-        className={`text-sm md:text-base leading-relaxed ${
-          step.active ? 'text-gray-400' : 'text-gray-500'
-        }`}
-      >
-        {step.desc}
-      </p>
+        <div
+          className={`relative rounded-2xl border bg-deep/70 backdrop-blur-sm p-6 transition-colors duration-300 ${
+            step.live
+              ? 'border-aqua/50 shadow-[0_0_32px_rgba(63,208,212,0.14)]'
+              : 'border-storm/60 hover:border-sea'
+          }`}
+        >
+          <div className="flex items-center gap-3 mb-2">
+            <p className="text-gold font-bold tracking-[0.2em] text-xs uppercase">
+              {step.date}
+            </p>
 
-      {step.active && (
-        <div className="absolute bottom-0 left-0 right-0 h-1 rounded-b-2xl bg-gradient-to-r from-cyan-400 to-blue-500" />
-      )}
-    </motion.div>
+            {step.live && (
+              <span className="text-[9px] font-bold tracking-widest text-abyss bg-gold px-1.5 py-0.5 rounded">
+                LIVE NOW
+              </span>
+            )}
+          </div>
+
+          <h3 className="font-heading text-xl md:text-2xl font-bold text-white mb-2">
+            {step.title}
+          </h3>
+
+          <p className="text-sm text-parchment/70 leading-relaxed">
+            {step.desc}
+          </p>
+
+          {step.live && (
+            <span className="absolute bottom-0 left-6 right-6 h-0.5 rounded-full bg-linear-to-r from-aqua to-gold"></span>
+          )}
+        </div>
+      </motion.div>
+    </li>
   );
 }
 
 export default function RecruitmentTimeline() {
   const listRef = useRef(null);
-  const reduce = useReducedMotion();
+  const liveNodeRef = useRef(null);
+  const [progressHeight, setProgressHeight] = useState(0);
 
-  const { scrollYProgress } = useScroll({
-    target: listRef,
-    offset: ['start 70%', 'end 60%'],
-  });
+  // Keep the glow limited to the currently live stage.
+  useEffect(() => {
+    const updateProgress = () => {
+      if (!listRef.current || !liveNodeRef.current) return;
 
-  const fill = useTransform(scrollYProgress, [0, 1], [0, 1]);
+      const containerRect = listRef.current.getBoundingClientRect();
+      const nodeRect = liveNodeRef.current.getBoundingClientRect();
+
+      setProgressHeight(
+        nodeRect.top + nodeRect.height / 2 -
+        containerRect.top
+      );
+    };
+
+    updateProgress();
+    window.addEventListener('resize', updateProgress);
+
+    return () => {
+      window.removeEventListener('resize', updateProgress);
+    };
+  }, []);
 
   return (
     <section
       id="roadmap"
-      className="relative py-24 md:py-28 bg-[#050510] overflow-hidden"
+      className="relative py-24 bg-abyss overflow-hidden"
     >
-      <div className="absolute top-0 left-0 w-full h-px bg-white/10" />
+      <div className="absolute top-0 left-0 w-full h-px bg-linear-to-r from-transparent via-gold/60 to-transparent"></div>
 
-      {/* Background glow */}
-      <div className="absolute top-1/3 left-1/4 w-72 h-72 bg-cyan-500/5 rounded-full blur-[120px] pointer-events-none" />
-      <div className="absolute bottom-0 right-1/4 w-72 h-72 bg-purple-500/5 rounded-full blur-[120px] pointer-events-none" />
+      <div className="absolute bottom-0 right-0 w-1/2 h-1/2 bg-sea/10 rounded-full blur-[120px] pointer-events-none"></div>
 
-      <div className="max-w-7xl mx-auto px-5 md:px-10 relative z-10">
+      <div className="container mx-auto px-6 relative z-10 max-w-4xl">
 
         {/* Heading */}
         <motion.div
@@ -120,97 +153,50 @@ export default function RecruitmentTimeline() {
           initial="hidden"
           whileInView="show"
           viewport={viewportOnce}
-          className="text-center mb-20"
+          className="text-center mb-16"
         >
-          <h2 className="font-heading text-4xl md:text-6xl font-extrabold tracking-wide text-white">
+          <h2 className="text-4xl md:text-5xl font-extrabold text-white mb-4 font-heading tracking-wide">
             THE{' '}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-blue-400 to-purple-400">
-              HERO'S
+            <span className="text-transparent bg-clip-text bg-linear-to-r from-aqua to-gold">
+              HERO&apos;S
             </span>{' '}
             PATH
           </h2>
 
-          <p className="text-gray-400 mt-5 text-sm md:text-lg max-w-2xl mx-auto leading-relaxed">
+          <p className="text-parchment/60 max-w-2xl mx-auto">
             Your path to ascending Olympus and becoming part of the E-Cell Core Team.
           </p>
         </motion.div>
 
-        {/* Timeline */}
-        <div ref={listRef} className="relative max-w-6xl mx-auto">
+        {/* Vertical timeline */}
+        <div ref={listRef} className="relative">
 
-          {/* Vertical spine */}
+          {/* Original spine track */}
           <div
-            className="absolute left-[21px] md:left-1/2 top-0 bottom-0 w-[4px] -translate-x-1/2 rounded-full bg-white/10 overflow-hidden"
             aria-hidden="true"
+            className="absolute left-5 md:left-1/2 top-0 bottom-0 w-[3px] -translate-x-1/2 rounded-full bg-storm/50 overflow-hidden"
           >
-            <motion.div
-              style={{
-                scaleY: reduce ? 1 : fill,
-                transformOrigin: 'top',
-              }}
-              className="absolute inset-0 bg-gradient-to-b from-cyan-400 via-purple-500 to-blue-500"
+            {/* Glow stops at the live stage */}
+            <div
+              className="absolute top-0 left-0 right-0 bg-linear-to-b from-aqua via-sea to-gold transition-[height] duration-700"
+              style={{ height: `${progressHeight}px` }}
             />
           </div>
 
-          <div className="space-y-16 md:space-y-20">
-            {steps.map((step, index) => {
-              const left = index % 2 === 0;
-
-              return (
-                <div
-                  key={step.title}
-                  className="relative grid grid-cols-[44px_minmax(0,1fr)] md:grid-cols-[1fr_64px_1fr] gap-5 md:gap-0 items-center"
-                >
-                  {/* Glowing node */}
-                  <div className="absolute left-[21px] md:left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-20">
-                    <div
-                      className={`w-14 h-14 rounded-full flex items-center justify-center border-[5px] bg-[#050510] ${
-                        step.active
-                          ? 'border-cyan-400 shadow-[0_0_25px_rgba(0,220,255,0.45)]'
-                          : 'border-gray-700'
-                      }`}
-                    >
-                      <div
-                        className={`w-4 h-4 rounded-full ${
-                          step.active ? 'bg-cyan-400' : 'bg-gray-600'
-                        }`}
-                      />
-                    </div>
-                  </div>
-
-                  {/* Left card */}
-                  <div className={`hidden md:flex ${left ? 'justify-end pr-12' : ''}`}>
-                    {left && (
-                      <TimelineCard
-                        step={step}
-                        index={index}
-                        side="left"
-                      />
-                    )}
-                  </div>
-
-                  {/* Center column */}
-                  <div className="hidden md:block" />
-
-                  {/* Right card / mobile card */}
-                  <div className={`min-w-0 ${left ? 'md:col-start-3 md:pl-12' : 'md:col-start-1 md:row-start-1 md:pr-12'}`}>
-                    <div className="md:hidden">
-                      <TimelineCard step={step} index={index} side="left" />
-                    </div>
-
-                    {!left && (
-                      <div className="hidden md:block">
-                        <TimelineCard step={step} index={index} side="right" />
-                      </div>
-                    )}
-                  </div>
-                </div>
-              );
-            })}
-          </div>
+          <ol className="relative space-y-12 md:space-y-16">
+            {steps.map((step, index) => (
+              <Stage
+                key={step.numeral}
+                step={step}
+                index={index}
+                nodeRef={step.live ? liveNodeRef : null}
+              />
+            ))}
+          </ol>
         </div>
       </div>
     </section>
   );
 }
 
+ 
