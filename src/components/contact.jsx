@@ -19,7 +19,7 @@ const leads = [
     name: "Prakriti Bhawsar",
     role: "Event Manager",
     image: "/prakriti.jpeg",
-    linkedin: "",
+    linkedin: "https://www.linkedin.com/in/prakarti-bhawsar-aa51393a3?utm_source=share_via&utm_content=profile&utm_medium=member_android",
     mail: "Prakartibhawsar@gmail.com",
     instagram:
       "https://www.instagram.com/prakartibhawsar?utm_source=qr&gwpx=MWU2ZzgyMnM4eWZ3dw==",
