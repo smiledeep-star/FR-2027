@@ -10,6 +10,7 @@ import Faq from './components/Faq';
 import Contact from './components/contact';
 import Footer from './components/footer';
 import Registration from './components/Registration';
+import MistPreloader from './components/MistPreloader';
 import GreekKey from './components/GreekKey';
 
 export default function App() {
