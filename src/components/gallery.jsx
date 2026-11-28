@@ -9,18 +9,27 @@ import { rise, viewportOnce } from '../animations/variants';
 const IDLE = 28;   // px/s drift when nothing is hovered
 const FAST = 110;  // px/s for the row that reacts
 
-const images = [
-  "/eventgallery/1.jpg",
-  "/eventgallery/2.jpg",
-  "/eventgallery/3.jpg",
+const lane1 = [
+  "/eventgallery/1.JPG",
+  "/eventgallery/2.JPG",
+  "/eventgallery/3.jpeg",
   "/eventgallery/4.jpg",
   "/eventgallery/5.jpg",
   "/eventgallery/6.jpg",
   "/eventgallery/7.jpg",
+];
+
+const lane2 = [
   "/eventgallery/8.jpg",
   "/eventgallery/9.jpg",
   "/eventgallery/10.jpg",
+  "/eventgallery/11.jpg",
+  "/eventgallery/12.jpg",
+  "/eventgallery/13.jpg",
+  "/eventgallery/14.jpeg",
 ];
+
+const COPIES = 4;
 // each lane has its OWN photos (no repeats between lanes); add more photos to either list
 const lane1 = images.slice(0, 5);
 const lane2 = images.slice(5);
