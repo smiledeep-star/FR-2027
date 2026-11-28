@@ -1,4 +1,5 @@
 
+
 import React, { useState, useEffect } from 'react';
 import Header from './components/header';
 import Hero from './components/hero';
@@ -9,7 +10,6 @@ import Faq from './components/Faq';
 import Contact from './components/contact';
 import Footer from './components/footer';
 import Registration from './components/Registration';
-import TridentCursor from './components/TridentCursor';
 import CampBeads from './components/CampBeads';
 import GreekKey from './components/GreekKey';
 
@@ -23,7 +23,6 @@ export default function App() {
   return (
     <div className="min-h-screen bg-abyss text-parchment font-body">
 
-      <TridentCursor />
       <CampBeads />
 
       <Header
