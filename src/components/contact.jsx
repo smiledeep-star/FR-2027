@@ -16,9 +16,9 @@ import {
 
 const leads = [
   {
-    name: "Prakriti Bhawsar",
+    name: "Prakarti Bhawsar",
     role: "Event Manager",
-    image: "/prakriti.jpeg",
+    image: "/prakirti.jpeg",
     linkedin: "https://www.linkedin.com/in/prakarti-bhawsar-aa51393a3?utm_source=share_via&utm_content=profile&utm_medium=member_android",
     mail: "Prakartibhawsar@gmail.com",
     instagram:
