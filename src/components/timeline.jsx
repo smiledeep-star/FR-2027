@@ -1,11 +1,5 @@
 
-// src/components/timeline.jsx
-// STAIRWAY TO OLYMPUS: vertical timeline driven by real dates.
-//  - Bronze "tablet" cards (same family as the registration tablet + Greek key dividers)
-//  - Nodes have no numbers: upcoming = hollow coin, done = gold coin, live = trident + ripples
-//  - The river of light on the spine only flows as far as today's date says it should
-//
-// Preview any day without waiting:  http://localhost:5173/?tl=2026-12-10
+
 import React, { useEffect, useRef, useState } from 'react';
 import { motion, useInView, useReducedMotion } from 'framer-motion';
 import { Check } from 'lucide-react';
@@ -16,15 +10,16 @@ import Trident from './Trident';
 /*  SCHEDULE: edit dates here only. (month, day) are inclusive.        */
 /* ------------------------------------------------------------------ */
 const YEAR = 2026;
+
 const range = (m1, d1, m2, d2) => ({
-  start: new Date(YEAR, m1 - 1, d1), // 00:00 on the first day
-  until: new Date(YEAR, m2 - 1, d2 + 1), // 00:00 after the last day
+  start: new Date(YEAR, m1 - 1, d1),
+  until: new Date(YEAR, m2 - 1, d2 + 1),
 });
 
 const steps = [
   {
-    date: 'Nov 29 – Dec 20',
-    ...range(11, 29, 12, 20),
+    date: 'Nov 30 – Dec 20',
+    ...range(11, 30, 12, 20),
     title: 'Registration',
     desc: 'Registration link is live. Submit your applications.',
     closes: 'Closes',
@@ -52,8 +47,6 @@ const steps = [
 /* ------------------------------------------------------------------ */
 /*  Date helpers                                                       */
 /* ------------------------------------------------------------------ */
-const DAY = 86400000;
-
 function getNow() {
   if (typeof window !== 'undefined') {
     const p = new URLSearchParams(window.location.search).get('tl');
@@ -69,7 +62,7 @@ const statusOf = (step, now) =>
 function metaFor(step, status, now) {
   if (status === 'done') return 'Completed';
   if (status === 'live') return 'Live now';
-  return null; // upcoming stages show no pill
+  return null;
 }
 
 /**
@@ -80,22 +73,32 @@ function metaFor(step, status, now) {
 function progressPx(centers, now) {
   const last = steps.length - 1;
   if (centers.length < steps.length) return 0;
+
   const t = now.getTime();
+
   if (t < steps[0].start.getTime()) return 0;
-  if (t >= steps[last].until.getTime()) return centers[last] - centers[0];
+
+  if (t >= steps[last].until.getTime()) {
+    return centers[last] - centers[0];
+  }
+
   for (let i = 0; i < last; i++) {
     const a = steps[i].start.getTime();
     const b = steps[i + 1].start.getTime();
+
     if (t >= a && t < b) {
       const base = centers[i] - centers[0];
       const gap = centers[i + 1] - centers[i];
       const byDate = ((t - a) / (b - a)) * gap;
-      // while a stage is live, the glow always leaves its node by a visible stretch
-      const min = t < steps[i].until.getTime() ? Math.min(gap * 0.2, 60) : 0;
+
+      const min =
+        t < steps[i].until.getTime() ? Math.min(gap * 0.2, 60) : 0;
+
       return base + Math.max(byDate, min);
     }
   }
-  return centers[last] - centers[0]; // inside the final stage
+
+  return centers[last] - centers[0];
 }
 
 /* ------------------------------------------------------------------ */
@@ -140,7 +143,6 @@ function Node({ status, nodeRef, reduce }) {
     >
       {live && (
         <>
-          {/* water ripples, expanding outward */}
           {!reduce &&
             [0, 1, 2].map((i) => (
               <motion.span
@@ -149,15 +151,24 @@ function Node({ status, nodeRef, reduce }) {
                 className="absolute inset-0 rounded-full border border-sea"
                 initial={{ scale: 1, opacity: 0.7 }}
                 animate={{ scale: 2.4, opacity: 0 }}
-                transition={{ duration: 2.8, repeat: Infinity, delay: i * 0.93, ease: 'easeOut' }}
+                transition={{
+                  duration: 2.8,
+                  repeat: Infinity,
+                  delay: i * 0.93,
+                  ease: 'easeOut',
+                }}
               />
             ))}
-          {/* slow-turning bronze ring */}
+
           <span
             aria-hidden="true"
             className="absolute -inset-1.5 rounded-full border border-dashed border-gold/70 animate-spin-slow"
           />
-          <span aria-hidden="true" className="absolute -inset-1 rounded-full bg-sea/25 blur-md" />
+
+          <span
+            aria-hidden="true"
+            className="absolute -inset-1 rounded-full bg-sea/25 blur-md"
+          />
         </>
       )}
 
@@ -172,7 +183,9 @@ function Node({ status, nodeRef, reduce }) {
       >
         {live && <Trident glow={false} className="h-7 w-auto" />}
         {done && <Check className="w-5 h-5 text-gold" strokeWidth={3} />}
-        {!live && !done && <span className="w-3 h-3 rounded-full border border-gold/40" />}
+        {!live && !done && (
+          <span className="w-3 h-3 rounded-full border border-gold/40" />
+        )}
       </span>
     </span>
   );
@@ -210,14 +223,17 @@ function Stage({ step, index, status, now, nodeRef, reduce }) {
         />
 
         {/* Tablet: chamfered bronze frame around an oracle-screen face */}
-        <div style={{ clipPath: cut(12) }} className={`p-px ${frameClass[status]}`}>
+        <div
+          style={{ clipPath: cut(12) }}
+          className={`p-px ${frameClass[status]}`}
+        >
           <div
             style={{ clipPath: cut(9) }}
             className={`relative bg-[#050d2b] px-6 pt-8 pb-6 text-left ${
               live ? '' : 'opacity-90'
             }`}
           >
-            {/* screen tint, same as the registration tablet */}
+            {/* Screen tint */}
             <div
               aria-hidden="true"
               className={`absolute inset-0 pointer-events-none bg-linear-to-b ${
@@ -233,14 +249,19 @@ function Stage({ step, index, status, now, nodeRef, reduce }) {
                 backgroundImage: `url("data:image/svg+xml,${keyTile}")`,
                 backgroundSize: '10px 10px',
                 backgroundRepeat: 'repeat-x',
-                maskImage: 'linear-gradient(90deg, transparent, #000 25%, #000 75%, transparent)',
+                maskImage:
+                  'linear-gradient(90deg, transparent, #000 25%, #000 75%, transparent)',
                 WebkitMaskImage:
                   'linear-gradient(90deg, transparent, #000 25%, #000 75%, transparent)',
               }}
             />
 
             <div className="relative flex flex-wrap items-center justify-between gap-x-3 gap-y-2 mb-3">
-              <p className={`font-heading font-bold text-sm tracking-wide ${live || done ? 'text-gold' : 'text-gold/70'}`}>
+              <p
+                className={`font-heading font-bold text-sm tracking-wide ${
+                  live || done ? 'text-gold' : 'text-gold/70'
+                }`}
+              >
                 {step.date}
               </p>
 
@@ -248,7 +269,9 @@ function Stage({ step, index, status, now, nodeRef, reduce }) {
                 <span
                   className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-xs font-bold ${pillClass[status]}`}
                 >
-                  {live && <span className="w-1.5 h-1.5 rounded-full bg-sea animate-pulse" />}
+                  {live && (
+                    <span className="w-1.5 h-1.5 rounded-full bg-sea animate-pulse" />
+                  )}
                   {done && <Check className="w-3 h-3" strokeWidth={3} />}
                   {metaFor(step, status, now)}
                 </span>
@@ -259,16 +282,25 @@ function Stage({ step, index, status, now, nodeRef, reduce }) {
               {step.title}
             </h3>
 
-            <p className="relative text-sm text-parchment/70 leading-relaxed">{step.desc}</p>
+            <p className="relative text-sm text-parchment/70 leading-relaxed">
+              {step.desc}
+            </p>
 
             {/* Live tablets get a light that sweeps along the bottom edge */}
             {live && !reduce && (
-              <span aria-hidden="true" className="absolute bottom-0 left-0 right-0 h-0.5 overflow-hidden">
+              <span
+                aria-hidden="true"
+                className="absolute bottom-0 left-0 right-0 h-0.5 overflow-hidden"
+              >
                 <motion.span
                   className="block h-full w-1/3 bg-linear-to-r from-transparent via-sea to-gold"
                   initial={{ x: '-100%' }}
                   animate={{ x: '300%' }}
-                  transition={{ duration: 2.6, repeat: Infinity, ease: 'easeInOut' }}
+                  transition={{
+                    duration: 2.6,
+                    repeat: Infinity,
+                    ease: 'easeInOut',
+                  }}
                 />
               </span>
             )}
@@ -291,28 +323,41 @@ export default function RecruitmentTimeline() {
   const [now, setNow] = useState(getNow);
   const [centers, setCenters] = useState([]);
 
-  // keep statuses fresh if the tab stays open across midnight
+  // Keep statuses fresh if the tab stays open across midnight
   useEffect(() => {
     const id = setInterval(() => setNow(getNow()), 5 * 60 * 1000);
     return () => clearInterval(id);
   }, []);
 
-  // Measure node centres with offsetTop: unlike getBoundingClientRect it ignores
-  // the rise animation's transform, so the spine is exact from the first frame.
+  // Measure node centres with offsetTop
   useEffect(() => {
     const measure = () => {
       const c = nodeRefs.current.map((n) =>
-        n && n.offsetParent ? n.offsetParent.offsetTop + n.offsetTop + n.offsetHeight / 2 : null
+        n && n.offsetParent
+          ? n.offsetParent.offsetTop + n.offsetTop + n.offsetHeight / 2
+          : null
       );
+
       if (c.length < steps.length || c.some((v) => v == null)) return;
-      setCenters((prev) => (prev.length === c.length && prev.every((v, i) => v === c[i]) ? prev : c));
+
+      setCenters((prev) =>
+        prev.length === c.length && prev.every((v, i) => v === c[i])
+          ? prev
+          : c
+      );
     };
 
     measure();
+
     const ro = new ResizeObserver(measure);
+
     if (listRef.current) ro.observe(listRef.current);
+
     window.addEventListener('resize', measure);
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
+
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(measure);
+    }
 
     return () => {
       ro.disconnect();
@@ -323,12 +368,17 @@ export default function RecruitmentTimeline() {
   const ready = centers.length === steps.length;
   const top = ready ? centers[0] : 0;
   const total = ready ? centers[centers.length - 1] - centers[0] : 0;
-  const progress = ready ? Math.min(total, Math.max(0, progressPx(centers, now))) : 0;
+
+  const progress = ready
+    ? Math.min(total, Math.max(0, progressPx(centers, now)))
+    : 0;
+
   const showHead = progress > 0 && progress < total - 1;
 
   return (
     <section id="roadmap" className="relative py-24 bg-abyss overflow-hidden">
       <div className="absolute top-0 left-0 w-full h-px bg-linear-to-r from-transparent via-gold/60 to-transparent" />
+
       <div className="absolute bottom-0 right-0 w-1/2 h-1/2 bg-tide/15 rounded-full blur-[120px] pointer-events-none" />
 
       <div className="container mx-auto px-6 relative z-10 max-w-6xl">
@@ -346,6 +396,7 @@ export default function RecruitmentTimeline() {
             </span>{' '}
             PATH
           </h2>
+
           <p className="text-parchment/60 max-w-2xl mx-auto">
             Your path to ascending Olympus and becoming part of the E-Cell Core Team.
           </p>
@@ -359,7 +410,7 @@ export default function RecruitmentTimeline() {
           viewport={viewportOnce}
           className="relative grid gap-12 md:gap-16"
         >
-          {/* Spine track (always there) */}
+          {/* Spine track */}
           {ready && (
             <span
               aria-hidden="true"
@@ -368,20 +419,23 @@ export default function RecruitmentTimeline() {
             />
           )}
 
-          {/* River of light: reaches only as far as today's date */}
+          {/* River of light */}
           {ready && progress > 0 && (
             <motion.div
               aria-hidden="true"
               className="absolute left-[22px] md:left-1/2 -translate-x-1/2 w-[3px]"
               style={{ top, height: 0 }}
               animate={{ height: inView ? progress : 0 }}
-              transition={{ duration: reduce ? 0 : 1.6, ease: 'easeInOut' }}
+              transition={{
+                duration: reduce ? 0 : 1.6,
+                ease: 'easeInOut',
+              }}
             >
               <div
                 className="absolute inset-0 overflow-hidden rounded-full bg-linear-to-b from-sea via-sea to-gold"
                 style={{ boxShadow: '0 0 12px rgba(0,180,216,0.6)' }}
               >
-                {/* beads of light running down the current */}
+                {/* Beads of light running down the current */}
                 {!reduce &&
                   [0, 1].map((i) => (
                     <motion.span
@@ -399,15 +453,20 @@ export default function RecruitmentTimeline() {
                   ))}
               </div>
 
-              {/* leading drop */}
+              {/* Leading drop */}
               {showHead && (
                 <span className="absolute left-1/2 -bottom-1.5 -translate-x-1/2 w-3 h-3">
                   <span className="absolute inset-0 rounded-full bg-gold shadow-[0_0_14px_3px_rgba(255,183,3,0.7)]" />
+
                   {!reduce && (
                     <motion.span
                       className="absolute inset-0 rounded-full border border-gold"
                       animate={{ scale: [1, 2.6], opacity: [0.8, 0] }}
-                      transition={{ duration: 1.8, repeat: Infinity, ease: 'easeOut' }}
+                      transition={{
+                        duration: 1.8,
+                        repeat: Infinity,
+                        ease: 'easeOut',
+                      }}
                     />
                   )}
                 </span>
@@ -433,6 +492,7 @@ export default function RecruitmentTimeline() {
     </section>
   );
 }
+
 
 
  
