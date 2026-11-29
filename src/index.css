@@ -11,17 +11,16 @@
   --font-fredoka: "Cinzel", Georgia, serif; /* legacy alias: old files using font-fredoka keep working */
 
   /* Palette */
-  --color-abyss: #020c2b;      /* page background (darker than #03045E for contrast) */
-  --color-deep: #03045e;       /* midnight ocean */
-  --color-tide: #0077b6;       /* mid ocean */
-  --color-sea: #00b4d8;        /* Poseidon teal (primary) */
-  --color-foam: #8ecae6;       /* Athena grey-blue (secondary) */
-  --color-gold: #ffb703;       /* celestial bronze (accent) */
-  --color-camp: #ff6b1a;       /* Camp Half-Blood orange (highlight) */
-  --color-riptide: #e63946;    /* Ares red (CTA / danger) */
-  --color-parchment: #f1faee;  /* body text */
-  --color-space-black: #020c2b; /* legacy alias for old header classes */
-
+--color-abyss: #000000;
+--color-deep: #03045e;
+--color-tide: #0077b6;
+--color-sea: #00b4d8;
+--color-foam: #8ecae6;
+--color-gold: #ffb703;
+--color-camp: #ff6b1a;
+--color-riptide: #e63946;
+--color-parchment: #f1faee;
+--color-space-black: #000000;
   /* Animations (name -> utility: animate-wave, animate-scroll ...) */
   --animate-wave: wave 14s linear infinite;
   --animate-wave-rev: wave-rev 20s linear infinite;
