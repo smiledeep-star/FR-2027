@@ -30,7 +30,7 @@ export default function Hero({ onNavigate, ready = true }) {
 
       {/* --- BACKGROUND LAYERS --- */}
       <div className="absolute inset-0 pointer-events-none">
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(0,119,182,0.35),transparent_60%)]"></div>
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(255,183,3,0.06),transparent_60%)]"></div>
         <div className="absolute top-[-10%] left-[-10%] w-[50%] h-[50%] bg-deep/60 rounded-full blur-[120px] animate-pulse"></div>
         <div className="absolute bottom-[10%] right-[-10%] w-[40%] h-[40%] bg-camp/10 rounded-full blur-[120px] animate-pulse"></div>
         <div className="absolute top-[20%] right-[20%] w-[30%] h-[30%] bg-sea/10 rounded-full blur-[100px]"></div>
