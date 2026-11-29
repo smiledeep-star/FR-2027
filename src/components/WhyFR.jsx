@@ -14,7 +14,7 @@ const features = [
   { title: "Exclusive Perks", desc: "Engage directly with investors and startups while accessing limited merchandise available only to the core team.", icon: Gift, color: "from-gold to-camp", shadow: "shadow-gold/30" },
   { title: "Resume Enhancement", desc: "Strengthen your profile by adding your experience as an FR and representing the organising team of E-Summit.", icon: FileText, color: "from-foam to-sea", shadow: "shadow-foam/30" },
   { title: "Creators and Celebrities", desc: "Interact with notable creators and prominent guests who will be present at the event.", icon: Star, color: "from-camp to-riptide", shadow: "shadow-camp/30" },
-  { title: "Invaluable experience", desc: "Gain invaluable experience hosting Central India's largest entrepreneurial fest, E-Summit'26", icon: Sparkles, color: "from-gold to-sea", shadow: "shadow-gold/30" },
+  { title: "Invaluable experience", desc: "Gain invaluable experience hosting Central India's largest entrepreneurial fest, E-Summit'27", icon: Sparkles, color: "from-gold to-sea", shadow: "shadow-gold/30" },
 ];
 
 const N = features.length;
