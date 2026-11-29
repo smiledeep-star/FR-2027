@@ -25,11 +25,14 @@ export default function TabletShell({
         </div>
 
         {/* Screen */}
-        <div className="bg-[#050d2b] rounded-[1rem] md:rounded-[2rem] border-4 md:border-8 border-[#2a1a05] p-4 md:p-8 min-h-[520px] relative overflow-hidden flex flex-col transition-all duration-300">
+        <div className="bg-black rounded-[1rem] md:rounded-[2rem] border-4 md:border-8 border-[#2a1a05] p-4 md:p-8 min-h-[520px] relative overflow-hidden flex flex-col transition-all duration-300">
 
           {/* Screen effects */}
-          <div className="absolute inset-0 bg-[linear-gradient(rgba(0,180,216,0.04)_50%,rgba(0,0,0,0)_50%)] z-0 pointer-events-none bg-size-[100%_4px] opacity-40"></div>
-          <div className="absolute inset-0 bg-linear-to-b from-sea/10 to-transparent pointer-events-none"></div>
+          {/* Subtle golden screen texture */}
+<div className="absolute inset-0 bg-[linear-gradient(rgba(255,183,3,0.025)_50%,rgba(0,0,0,0)_50%)] z-0 pointer-events-none bg-size-[100%_4px] opacity-40"></div>
+
+{/* Warm ambient glow */}
+<div className="absolute inset-0 bg-linear-to-b from-gold/5 to-transparent pointer-events-none"></div>
 
           {/* Header bar */}
           <div className="relative z-10 flex justify-between items-center mb-4 md:mb-6 pb-4 border-b border-gold/20">
