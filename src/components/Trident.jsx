@@ -19,7 +19,7 @@ export default function Trident({ className = '', glow = true }) {
         strokeWidth="4"
         strokeLinecap="round"
         strokeLinejoin="round"
-        style={glow ? { filter: 'drop-shadow(0 0 10px rgba(0,180,216,0.55))' } : undefined}
+        style={glow ? { filter: 'drop-shadow(0 0 10px rgba(255,183,3,0.45))' } : undefined}
       >
         <line x1="32" y1="26" x2="32" y2="134" />
         <line x1="24" y1="104" x2="40" y2="104" />
