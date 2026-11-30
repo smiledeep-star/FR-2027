@@ -301,7 +301,7 @@ export default function RecruitmentForm({ onBack }) {
               <div className="text-center">
 
                 <h2 className="text-2xl md:text-3xl font-bold text-white mb-1 font-heading tracking-wide">
-                  DEMIGOD REGISTRY
+                  UNLOCK YOUR DEMIGOD ARENA
                 </h2>
 
                 <p className="text-foam/60 text-[10px] md:text-xs uppercase tracking-[0.2em]">
