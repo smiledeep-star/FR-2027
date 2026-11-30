@@ -63,7 +63,7 @@ export default function Hero({ onNavigate, ready = true }) {
           <div className="relative mb-6" style={{ transform: `translate(${offset.x}px, ${offset.y}px)` }}>
             <motion.div variants={rise} className="inline-flex items-center gap-2 mb-2 md:mb-4 px-3 md:px-4 py-1 rounded-full bg-white/5 border border-gold/30 backdrop-blur-sm">
               <Compass size={12} className="text-gold animate-spin-slow md:w-[14px] md:h-[14px]" />
-              <span className="text-[10px] md:text-xs text-parchment/80 tracking-[0.2em] font-bold uppercase">The Oracle Has Spoken</span>
+              <span className="text-[10px] md:text-xs text-parchment/80 tracking-[0.2em] font-bold uppercase">Answer the call of adventure</span>
             </motion.div>
 
             <motion.h1
@@ -85,8 +85,8 @@ export default function Hero({ onNavigate, ready = true }) {
           <motion.div variants={rise} className="max-w-2xl mx-auto mb-8 md:mb-12">
             <div className="h-px w-16 md:w-24 bg-linear-to-r from-transparent via-gold to-transparent mx-auto mb-4 md:mb-6"></div>
             <p className="text-sm md:text-2xl text-parchment/85 font-medium tracking-wide leading-relaxed px-2">
-              A platform to unleash your <br className="hidden md:block" />
-              <span className="text-white font-bold bg-linear-to-r from-gold/25 to-transparent px-2 py-1 rounded border-l-2 border-gold whitespace-nowrap md:whitespace-normal">entrepreneurial potential</span>
+              A launchpad for<br className="hidden md:block" />
+              <span className="text-white font-bold bg-linear-to-r from-gold/25 to-transparent px-2 py-1 rounded border-l-2 border-gold whitespace-nowrap md:whitespace-normal">young leaders.</span>
             </p>
           </motion.div>
         </motion.div>
