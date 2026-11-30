@@ -86,7 +86,7 @@ export default function Hero({ onNavigate, ready = true }) {
             <div className="h-px w-16 md:w-24 bg-linear-to-r from-transparent via-gold to-transparent mx-auto mb-4 md:mb-6"></div>
             <p className="text-sm md:text-2xl text-parchment/85 font-medium tracking-wide leading-relaxed px-2">
               A launchpad for<br className="hidden md:block" />
-              <span className="text-white font-bold bg-linear-to-r from-gold/25 to-transparent px-2 py-1 rounded border-l-2 border-gold whitespace-nowrap md:whitespace-normal">young leaders.</span>
+              <span className="text-white font-bold bg-linear-to-r from-gold/25 to-transparent px-2 py-1 rounded border-l-2 border-gold whitespace-nowrap md:whitespace-normal">young leaders</span>
             </p>
           </motion.div>
         </motion.div>
