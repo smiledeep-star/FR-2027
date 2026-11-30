@@ -57,7 +57,7 @@ export default function Footer() {
                 E-CELL NIT BHOPAL
               </h2>
               <p className="text-gold mt-2 text-sm uppercase tracking-[0.2em] font-semibold">
-                Igniting Innovators & Leaders
+                Where innovation meets ambition
               </p>
             </div>
 
