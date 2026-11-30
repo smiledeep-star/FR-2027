@@ -392,9 +392,9 @@ export default function RecruitmentTimeline() {
           <h2 className="text-4xl md:text-5xl font-extrabold text-white mb-4 font-heading tracking-wide">
             THE{' '}
             <span className="text-transparent bg-clip-text bg-linear-to-r from-sea to-gold">
-              HERO'S
+              LABYRINTH
             </span>{' '}
-            PATH
+            OF INNOVATION
           </h2>
 
           <p className="text-parchment/60 max-w-2xl mx-auto">
