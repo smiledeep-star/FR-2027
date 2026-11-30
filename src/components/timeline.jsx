@@ -18,12 +18,12 @@ const range = (m1, d1, m2, d2) => ({
 
 const steps = [
   {
-    date: 'Nov 30 – Dec 04',
-    ...range(11, 30, 12, 20),
-    title: 'Registration',
-    desc: 'Registration link is live. Submit your applications.',
-    closes: 'Closes',
-  },
+  date: 'Nov 30 – Dec 04',
+  ...range(11, 30, 12, 4),
+  title: 'Registration',
+  desc: 'Registration link is live. Submit your applications.',
+  closes: 'Closes',
+},
   {
     date: 'Dec 22 – 23',
     ...range(12, 22, 12, 23),
