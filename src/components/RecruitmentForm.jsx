@@ -435,7 +435,7 @@ export default function RecruitmentForm({ onBack }) {
                   <span className="relative flex items-center gap-2">
                     {loading
                       ? <Loader2 className="animate-spin w-5 h-5" />
-                      : "Submit Registration"}
+                      : "Seal your destiny"}
                   </span>
 
                 </button>
