@@ -25,7 +25,9 @@ function doPost(e) {
     lock.waitLock(20000); // avoids two simultaneous submissions overwriting each other
     const p = (e && e.parameter) || {};
 
-    if (p.website) return json_({ status: 'success' }); // honeypot: silently ignore bots
+if (p.website) {
+  return json_({ status: 'error', message: 'Spam submission blocked.' });
+}
     if (p.action !== 'submit_form') return json_({ status: 'error', message: 'Invalid request.' });
 
     const name = clean_(p.name, 100);
