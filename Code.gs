@@ -26,7 +26,10 @@ function doPost(e) {
     const p = (e && e.parameter) || {};
 
 if (p.website) {
-  return json_({ status: 'error', message: 'Spam submission blocked.' });
+  return json_({
+    status: 'error',
+    message: 'Spam submission blocked.'
+  });
 }
     if (p.action !== 'submit_form') return json_({ status: 'error', message: 'Invalid request.' });
 
